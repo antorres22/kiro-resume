@@ -1,0 +1,234 @@
+---
+import { NAV_SECTIONS } from '../data/navigation';
+
+const navId = 'main-nav-menu';
+---
+
+<header
+  class="sticky top-0 z-50 w-full"
+  style="background-color: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border);"
+>
+  <div class="container flex items-center justify-between" style="height: var(--navbar-height);">
+    <!-- Logo / Brand -->
+    <a
+      href="#"
+      class="text-xl font-bold"
+      style="color: var(--color-text-heading);"
+      aria-label="Kiro — inicio"
+    >
+      Kiro
+    </a>
+
+    <!-- Desktop navigation (≥ 768px) -->
+    <nav
+      aria-label="Navegación principal"
+      class="hidden md:flex items-center gap-6"
+    >
+      {NAV_SECTIONS.map((section) => (
+        <a
+          href={`#${section.id}`}
+          class="nav-link text-sm font-medium transition-colors"
+          style="color: var(--color-text-muted);"
+          data-section={section.id}
+        >
+          {section.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Mobile hamburger menu (< 768px) using <details>/<summary> — no JS required -->
+    <details
+      class="md:hidden relative"
+      id={navId}
+    >
+      <summary
+        class="list-none cursor-pointer flex items-center justify-center w-10 h-10 rounded-md"
+        style="color: var(--color-text); background-color: transparent;"
+        aria-label="Abrir menú de navegación"
+        aria-controls={navId}
+        aria-expanded="false"
+      >
+        <!-- Hamburger icon -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="hamburger-icon"
+        >
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <!-- Close icon (shown when open) -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="close-icon hidden"
+        >
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </summary>
+
+      <!-- Mobile dropdown menu -->
+      <nav
+        aria-label="Navegación móvil"
+        class="absolute right-0 top-full mt-2 w-48 rounded-lg shadow-lg py-2"
+        style="background-color: var(--color-bg-secondary); border: 1px solid var(--color-border);"
+      >
+        {NAV_SECTIONS.map((section) => (
+          <a
+            href={`#${section.id}`}
+            class="nav-link block px-4 py-2 text-sm font-medium transition-colors"
+            style="color: var(--color-text-muted);"
+            data-section={section.id}
+          >
+            {section.label}
+          </a>
+        ))}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  /* Toggle hamburger/close icons based on details[open] state */
+  details[open] .hamburger-icon {
+    display: none;
+  }
+  details[open] .close-icon {
+    display: block;
+  }
+
+  /* Active nav link style */
+  .nav-link.active {
+    color: var(--color-primary-light) !important;
+  }
+
+  .nav-link:hover {
+    color: var(--color-text) !important;
+  }
+
+  /* Focus styles for nav links */
+  .nav-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+</style>
+
+<script>
+  // ============================================================
+  // Progressive enhancement: IntersectionObserver for active link
+  // highlighting and smooth scroll fallback
+  // ============================================================
+
+  (function () {
+    const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-section]');
+    const mobileDetails = document.querySelector<HTMLDetailsElement>('details#main-nav-menu');
+    const summary = mobileDetails?.querySelector<HTMLElement>('summary');
+
+    // ---- Sync aria-expanded with details open state ----
+    if (mobileDetails && summary) {
+      const syncAriaExpanded = () => {
+        summary.setAttribute('aria-expanded', mobileDetails.open ? 'true' : 'false');
+      };
+
+      mobileDetails.addEventListener('toggle', syncAriaExpanded);
+
+      // Close mobile menu when a link is clicked
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (mobileDetails.open) {
+            mobileDetails.removeAttribute('open');
+          }
+        });
+      });
+    }
+
+    // ---- IntersectionObserver for active section highlighting ----
+    const sectionIds = Array.from(navLinks).map((link) => link.dataset.section).filter(Boolean) as string[];
+
+    const sectionElements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    if (sectionElements.length === 0) return;
+
+    const setActiveLink = (sectionId: string) => {
+      navLinks.forEach((link) => {
+        if (link.dataset.section === sectionId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    };
+
+    // Track which sections are currently intersecting
+    const visibleSections = new Set<string>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id;
+          if (entry.isIntersecting) {
+            visibleSections.add(id);
+          } else {
+            visibleSections.delete(id);
+          }
+        });
+
+        // Highlight the first visible section (topmost in DOM order)
+        const firstVisible = sectionIds.find((id) => visibleSections.has(id));
+        if (firstVisible) {
+          setActiveLink(firstVisible);
+        }
+      },
+      {
+        rootMargin: '-10% 0px -80% 0px',
+        threshold: 0,
+      }
+    );
+
+    sectionElements.forEach((el) => observer.observe(el));
+
+    // ---- Smooth scroll fallback via scrollIntoView ----
+    // CSS scroll-behavior: smooth is the primary mechanism.
+    // scrollIntoView is used as a fallback for browsers that don't support it.
+    navLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const sectionId = link.dataset.section;
+        if (!sectionId) return;
+
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+
+        // Check if CSS smooth scroll is supported
+        const supportsSmoothScroll =
+          'scrollBehavior' in document.documentElement.style;
+
+        if (!supportsSmoothScroll) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // If CSS smooth scroll is supported, let the default anchor behavior handle it
+      });
+    });
+  })();
+</script>

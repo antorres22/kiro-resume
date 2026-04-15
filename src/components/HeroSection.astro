@@ -1,0 +1,494 @@
+---
+/**
+ * HeroSection.astro
+ * Primera sección visible sin scroll — propuesta de valor de Kiro.
+ *
+ * Requisitos: 1.1, 1.2, 1.3, 1.4, 1.5, 12.3
+ */
+---
+
+<section
+  aria-labelledby="hero-headline"
+  class="hero-section"
+>
+  <div class="container hero-container">
+    <!-- Contenido textual -->
+    <div class="hero-content">
+      <!-- Titular ≤ 10 palabras (Requisito 1.2) -->
+      <h1 id="hero-headline" class="hero-headline">
+        El entorno de desarrollo
+        <span class="hero-headline-accent">potenciado por IA</span>
+      </h1>
+
+      <!-- Subtítulo ≤ 30 palabras (Requisito 1.3) -->
+      <p class="hero-subheadline">
+        Kiro combina un agente IA con workflows estructurados — Specs, Hooks y Steering —
+        para que construyas software más rápido y con mayor confianza.
+      </p>
+
+      <!-- CTAs (Requisito 1.4) -->
+      <div class="hero-ctas">
+        <!-- CTA primario -->
+        <a
+          href="https://kiro.dev/download"
+          class="btn-primary"
+          rel="noopener noreferrer"
+        >
+          Descargar Kiro
+        </a>
+
+        <!-- CTA secundario -->
+        <a
+          href="https://kiro.dev/docs"
+          class="btn-secondary"
+          rel="noopener noreferrer"
+        >
+          Ver documentación
+        </a>
+      </div>
+    </div>
+
+    <!-- Elemento visual (Requisito 1.5, 12.3) -->
+    <div class="hero-visual" aria-hidden="false">
+      <picture>
+        <!-- Fuente WebP (formato moderno) -->
+        <source
+          srcset="/images/hero-screenshot.webp"
+          type="image/webp"
+        />
+        <!-- Fallback PNG -->
+        <img
+          src="/images/hero-screenshot.png"
+          alt="Interfaz de Kiro mostrando el panel del agente IA junto al editor de código con un Spec abierto"
+          width="720"
+          height="480"
+          loading="eager"
+          decoding="async"
+          class="hero-screenshot"
+        />
+      </picture>
+
+      <!-- Mockup SVG como placeholder cuando las imágenes no están disponibles -->
+      <div class="hero-mockup" aria-hidden="true">
+        <div class="mockup-titlebar">
+          <span class="mockup-dot mockup-dot--red"></span>
+          <span class="mockup-dot mockup-dot--yellow"></span>
+          <span class="mockup-dot mockup-dot--green"></span>
+          <span class="mockup-filename">spec.md — Kiro</span>
+        </div>
+        <div class="mockup-body">
+          <div class="mockup-editor">
+            <div class="mockup-line">
+              <span class="mockup-keyword"># </span>
+              <span class="mockup-string">Mi Feature</span>
+            </div>
+            <div class="mockup-line mockup-line--muted">
+              <span class="mockup-keyword">## </span>Requisitos
+            </div>
+            <div class="mockup-line mockup-line--indent">
+              <span class="mockup-comment">- [ ] 1.1 El sistema debe...</span>
+            </div>
+            <div class="mockup-line mockup-line--indent">
+              <span class="mockup-comment">- [ ] 1.2 Cuando el usuario...</span>
+            </div>
+            <div class="mockup-line mockup-line--muted">
+              <span class="mockup-keyword">## </span>Diseño
+            </div>
+            <div class="mockup-line mockup-line--indent">
+              <span class="mockup-comment">Arquitectura de componentes...</span>
+            </div>
+            <div class="mockup-line mockup-line--muted">
+              <span class="mockup-keyword">## </span>Tareas
+            </div>
+            <div class="mockup-line mockup-line--indent">
+              <span class="mockup-success">- [x] 1. Configurar proyecto</span>
+            </div>
+            <div class="mockup-line mockup-line--indent">
+              <span class="mockup-comment">- [ ] 2. Implementar componente</span>
+            </div>
+          </div>
+          <div class="mockup-agent">
+            <div class="mockup-agent-header">
+              <span class="mockup-agent-icon">✦</span>
+              <span class="mockup-agent-title">Agente Kiro</span>
+              <span class="mockup-agent-badge">Supervisado</span>
+            </div>
+            <div class="mockup-agent-message">
+              Analizando el Spec... He identificado 2 tareas pendientes. ¿Empezamos con la tarea 2?
+            </div>
+            <div class="mockup-agent-actions">
+              <button class="mockup-btn mockup-btn--primary" tabindex="-1" aria-hidden="true">Aprobar</button>
+              <button class="mockup-btn mockup-btn--ghost" tabindex="-1" aria-hidden="true">Editar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decoración de fondo -->
+  <div class="hero-bg-decoration" aria-hidden="true">
+    <div class="hero-glow hero-glow--primary"></div>
+    <div class="hero-glow hero-glow--accent"></div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     Hero Section — Layout principal
+     ============================================================ */
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 5rem 4rem;
+    background: linear-gradient(
+      135deg,
+      var(--color-bg) 0%,
+      #0d1526 50%,
+      var(--color-bg) 100%
+    );
+  }
+
+  .hero-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-container {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .hero-section {
+      padding-block: 6rem 5rem;
+    }
+  }
+
+  /* ============================================================
+     Contenido textual
+     ============================================================ */
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    z-index: 1;
+    position: relative;
+  }
+
+  .hero-headline {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-text-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-headline-accent {
+    display: block;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary-light) 0%,
+      var(--color-accent) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subheadline {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    max-width: 48ch;
+  }
+
+  /* ============================================================
+     CTAs
+     ============================================================ */
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-primary-dark) 100%
+    );
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgb(99 102 241 / 0.5);
+    color: #ffffff;
+  }
+
+  .btn-primary:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: transparent;
+    color: var(--color-text);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border-light);
+    transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-primary-light);
+    background: rgb(99 102 241 / 0.08);
+    color: var(--color-text-heading);
+  }
+
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
+  }
+
+  /* ============================================================
+     Elemento visual
+     ============================================================ */
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* La imagen real se oculta si no existe; el mockup SVG actúa como placeholder */
+  .hero-screenshot {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg), 0 0 40px rgb(99 102 241 / 0.2);
+    border: 1px solid var(--color-border);
+    /* Ocultar si la imagen no carga — el mockup es el fallback visual */
+    display: none;
+  }
+
+  /* Mostrar la imagen real si carga correctamente */
+  .hero-screenshot[src]:not([src=""]) {
+    display: block;
+  }
+
+  /* ============================================================
+     Mockup del editor (placeholder visual)
+     ============================================================ */
+  .hero-mockup {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg), 0 0 40px rgb(99 102 241 / 0.15);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .mockup-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mockup-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .mockup-dot--red    { background: #ff5f57; }
+  .mockup-dot--yellow { background: #febc2e; }
+  .mockup-dot--green  { background: #28c840; }
+
+  .mockup-filename {
+    margin-left: 0.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .mockup-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  @media (min-width: 640px) {
+    .mockup-body {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .mockup-editor {
+    padding: 1rem;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mockup-line {
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mockup-line--muted   { color: var(--color-text-muted); margin-top: 0.5rem; }
+  .mockup-line--indent  { padding-left: 1rem; }
+
+  .mockup-keyword  { color: var(--color-primary-light); font-weight: 700; }
+  .mockup-string   { color: var(--color-text-heading); }
+  .mockup-comment  { color: var(--color-text-muted); }
+  .mockup-success  { color: var(--color-success); }
+
+  .mockup-agent {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: linear-gradient(
+      180deg,
+      var(--color-bg-secondary) 0%,
+      #161f30 100%
+    );
+  }
+
+  .mockup-agent-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mockup-agent-icon {
+    color: var(--color-accent);
+    font-size: 1rem;
+  }
+
+  .mockup-agent-title {
+    color: var(--color-text-heading);
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .mockup-agent-badge {
+    margin-left: auto;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+    background: rgb(6 182 212 / 0.15);
+    color: var(--color-accent);
+    border: 1px solid rgb(6 182 212 / 0.3);
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+  }
+
+  .mockup-agent-message {
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    padding: 0.75rem;
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+
+  .mockup-agent-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .mockup-btn {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: default;
+    border: none;
+  }
+
+  .mockup-btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .mockup-btn--ghost {
+    background: transparent;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+  }
+
+  /* ============================================================
+     Decoración de fondo
+     ============================================================ */
+  .hero-bg-decoration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+
+  .hero-glow--primary {
+    width: 600px;
+    height: 600px;
+    background: var(--color-primary);
+    top: -200px;
+    right: -100px;
+  }
+
+  .hero-glow--accent {
+    width: 400px;
+    height: 400px;
+    background: var(--color-accent);
+    bottom: -100px;
+    left: -50px;
+  }
+
+  /* ============================================================
+     Responsividad
+     ============================================================ */
+  @media (max-width: 639px) {
+    .mockup-body {
+      grid-template-columns: 1fr;
+    }
+
+    .mockup-editor {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+</style>

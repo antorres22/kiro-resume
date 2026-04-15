@@ -1,0 +1,372 @@
+---
+/**
+ * HowToUse.astro
+ * Sección "Cómo usar Kiro" — pasos secuenciales de onboarding.
+ *
+ * Requisitos: 4.1, 4.2, 4.3, 4.4, 12.3
+ */
+import { getOnboardingSteps } from '../data/onboarding';
+
+const steps = getOnboardingSteps();
+---
+
+<section id="como-usar" aria-labelledby="how-to-use-heading" class="how-to-use-section">
+  <div class="container">
+
+    <!-- Encabezado de sección -->
+    <div class="section-header">
+      <h2 id="how-to-use-heading" class="section-title">
+        Cómo usar Kiro
+      </h2>
+      <p class="section-subtitle">
+        Empieza en minutos. Cuatro pasos para pasar de cero a trabajar con el agente IA.
+      </p>
+    </div>
+
+    <!-- Lista de pasos (Requisitos 4.1, 4.2, 4.3) -->
+    <ol class="steps-list" aria-label="Pasos para empezar con Kiro">
+      {steps.map((step) => (
+        <li class="step-item">
+
+          <!-- Número de paso (indicador visual) -->
+          <div class="step-number-col" aria-hidden="true">
+            <span class="step-number">{step.number}</span>
+            {step.number < steps.length && (
+              <span class="step-connector" aria-hidden="true"></span>
+            )}
+          </div>
+
+          <!-- Contenido del paso -->
+          <div class="step-content">
+            <div class="step-text">
+              <h3 class="step-title">{step.title}</h3>
+              <!-- Descripción ≤ 40 palabras (Requisito 4.3) -->
+              <p class="step-description">{step.description}</p>
+            </div>
+
+            <!-- Visual del paso: code-snippet o image (Requisito 4.3, 12.3) -->
+            <div class="step-visual">
+              {step.visual.type === 'code-snippet' && step.visual.code ? (
+                <div class="code-block" role="region" aria-label={`Ejemplo de código: ${step.title}`}>
+                  <div class="code-block-header" aria-hidden="true">
+                    <span class="code-block-lang">{step.visual.language ?? 'code'}</span>
+                  </div>
+                  <pre class="code-block-pre"><code class={`language-${step.visual.language ?? 'text'}`}>{step.visual.code}</code></pre>
+                </div>
+              ) : step.visual.type === 'image' && step.visual.src ? (
+                <figure class="step-figure">
+                  <picture>
+                    <source
+                      srcset={step.visual.src.replace(/\.(png|jpg|jpeg)$/, '.webp')}
+                      type="image/webp"
+                    />
+                    <img
+                      src={step.visual.src}
+                      alt={step.visual.alt}
+                      width="560"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      class="step-image"
+                    />
+                  </picture>
+                </figure>
+              ) : null}
+            </div>
+          </div>
+
+        </li>
+      ))}
+    </ol>
+
+    <!-- CTA final (Requisito 4.4) -->
+    <div class="section-cta">
+      <p class="cta-text">¿Quieres profundizar en cada funcionalidad?</p>
+      <a
+        href="https://kiro.dev/docs"
+        class="cta-link"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Leer la documentación completa
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          class="cta-arrow"
+        >
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+
+  </div><!-- /container -->
+</section>
+
+<style>
+  /* ============================================================
+     HowToUse — Layout de sección
+     ============================================================ */
+  .how-to-use-section {
+    padding-block: var(--spacing-section);
+    background-color: var(--color-bg-secondary);
+  }
+
+  /* ============================================================
+     Encabezado de sección
+     ============================================================ */
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--color-text-heading);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-subtitle {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     Lista de pasos
+     ============================================================ */
+  .steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 900px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .step-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  @media (min-width: 640px) {
+    .step-item {
+      grid-template-columns: 4rem 1fr;
+      gap: 2rem;
+    }
+  }
+
+  /* ============================================================
+     Número de paso
+     ============================================================ */
+  .step-number-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.25rem;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: #ffffff;
+    font-size: 1.125rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 0 16px rgb(99 102 241 / 0.35);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Línea conectora entre pasos */
+  .step-connector {
+    display: block;
+    width: 2px;
+    flex: 1;
+    min-height: 2rem;
+    background: linear-gradient(
+      to bottom,
+      var(--color-primary) 0%,
+      var(--color-border) 100%
+    );
+    margin-top: 0.5rem;
+    opacity: 0.4;
+  }
+
+  /* ============================================================
+     Contenido del paso
+     ============================================================ */
+  .step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .step-item:last-child .step-content {
+    padding-bottom: 0;
+  }
+
+  .step-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .step-title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    line-height: 1.3;
+  }
+
+  .step-description {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    max-width: 60ch;
+  }
+
+  /* ============================================================
+     Visual del paso — imagen
+     ============================================================ */
+  .step-figure {
+    margin: 0;
+  }
+
+  .step-image {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    background-color: var(--color-bg);
+  }
+
+  /* ============================================================
+     Visual del paso — bloque de código
+     ============================================================ */
+  .code-block {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    max-width: 560px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .code-block-header {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-block-lang {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .code-block-pre {
+    margin: 0;
+    padding: 1.25rem;
+    background-color: var(--color-bg-code);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    tab-size: 2;
+  }
+
+  .code-block-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+
+  /* ============================================================
+     CTA final
+     ============================================================ */
+  .section-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 2.5rem;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .cta-text {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-primary-dark) 100%
+    );
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--radius-lg);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .cta-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgb(99 102 241 / 0.5);
+    color: #ffffff;
+  }
+
+  .cta-link:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
+  }
+
+  .cta-arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .cta-link:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+</style>

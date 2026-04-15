@@ -1,0 +1,412 @@
+---
+/**
+ * FeatureSpecs.astro
+ * Sección de funcionalidad — Specs (Especificaciones estructuradas).
+ *
+ * Explica las tres fases de un Spec: Requisitos, Diseño, Tareas.
+ * Incluye ejemplo visual y explica cómo los Specs dan contexto al agente.
+ *
+ * Requisitos: 5.1, 5.2, 5.3, 5.4, 5.5, 12.3
+ */
+---
+
+<section id="specs" aria-labelledby="specs-heading" class="feature-specs-section">
+  <div class="container">
+
+    <!-- Encabezado de sección -->
+    <div class="section-header">
+      <div class="section-badge" aria-hidden="true">Funcionalidad</div>
+      <h2 id="specs-heading" class="section-title">
+        Specs <span class="title-muted">(Especificaciones)</span>
+      </h2>
+      <p class="section-subtitle">
+        Define el trabajo antes de ejecutarlo. Un Spec es un documento estructurado que guía al
+        agente con contexto completo sobre la intención de cada funcionalidad.
+      </p>
+    </div>
+
+    <!-- Bloque principal: contenido + visual -->
+    <div class="main-block">
+
+      <!-- Columna de texto -->
+      <div class="text-column">
+
+        <!-- Requisito 5.2: Spec = requisitos + diseño + tareas -->
+        <p class="description-lead">
+          Un <strong>Spec</strong> (especificación) es un documento estructurado compuesto por
+          tres secciones: requisitos, diseño y tareas. Juntas, forman el contexto completo que
+          el agente necesita para ejecutar una funcionalidad de principio a fin.
+        </p>
+
+        <!-- Requisito 5.3: Las tres fases -->
+        <div class="phases-block">
+          <h3 class="phases-title">Las tres fases de un Spec</h3>
+
+          <ol class="phases-list" aria-label="Fases de un Spec">
+
+            <!-- Fase 1: Requisitos -->
+            <li class="phase-item">
+              <div class="phase-number" aria-hidden="true">1</div>
+              <div class="phase-content">
+                <h4 class="phase-name">
+                  <span class="phase-name-es">Requisitos</span>
+                  <span class="phase-name-en" aria-label="Requirements en inglés">(Requirements)</span>
+                </h4>
+                <p class="phase-desc">
+                  Define <em>qué</em> debe hacer la funcionalidad. Incluye historias de usuario,
+                  criterios de aceptación y restricciones del sistema. Es la fuente de verdad
+                  sobre el comportamiento esperado.
+                </p>
+                <ul class="phase-points" aria-label="Puntos clave de Requisitos">
+                  <li>Historias de usuario en formato estructurado</li>
+                  <li>Criterios de aceptación verificables</li>
+                  <li>Restricciones y casos límite documentados</li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Fase 2: Diseño -->
+            <li class="phase-item">
+              <div class="phase-number" aria-hidden="true">2</div>
+              <div class="phase-content">
+                <h4 class="phase-name">
+                  <span class="phase-name-es">Diseño</span>
+                  <span class="phase-name-en" aria-label="Design en inglés">(Design)</span>
+                </h4>
+                <p class="phase-desc">
+                  Define <em>cómo</em> se implementará la funcionalidad. Incluye arquitectura,
+                  modelos de datos, interfaces y decisiones técnicas. El agente lo usa para
+                  tomar decisiones de implementación coherentes.
+                </p>
+                <ul class="phase-points" aria-label="Puntos clave de Diseño">
+                  <li>Arquitectura de componentes y módulos</li>
+                  <li>Modelos de datos e interfaces TypeScript</li>
+                  <li>Decisiones técnicas y justificaciones</li>
+                </ul>
+              </div>
+            </li>
+
+            <!-- Fase 3: Tareas -->
+            <li class="phase-item">
+              <div class="phase-number" aria-hidden="true">3</div>
+              <div class="phase-content">
+                <h4 class="phase-name">
+                  <span class="phase-name-es">Tareas</span>
+                  <span class="phase-name-en" aria-label="Tasks en inglés">(Tasks)</span>
+                </h4>
+                <p class="phase-desc">
+                  Lista ordenada de pasos de implementación que el agente ejecuta uno a uno.
+                  Cada tarea es atómica, verificable y referencia los requisitos que satisface.
+                </p>
+                <ul class="phase-points" aria-label="Puntos clave de Tareas">
+                  <li>Pasos atómicos y ordenados de implementación</li>
+                  <li>Trazabilidad hacia requisitos específicos</li>
+                  <li>Estado de progreso visible en todo momento</li>
+                </ul>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <!-- Requisito 5.5: El agente ejecuta con contexto completo -->
+        <div class="agent-context-block">
+          <div class="agent-context-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <p class="agent-context-text">
+            Los Specs permiten al <strong>agente ejecutar tareas con contexto completo</strong>
+            de la intención de la funcionalidad — sin necesidad de repetir instrucciones en cada
+            sesión. El agente conoce el <em>qué</em>, el <em>cómo</em> y el <em>estado actual</em>
+            del trabajo en todo momento.
+          </p>
+        </div>
+
+      </div><!-- /text-column -->
+
+      <!-- Columna visual: screenshot de un Spec real (Requisito 5.4, 12.3) -->
+      <div class="visual-column">
+        <figure class="spec-figure">
+          <picture>
+            <!-- Fuente WebP (formato moderno, mejor compresión) -->
+            <source
+              srcset="/images/spec-example.webp"
+              type="image/webp"
+            />
+            <!-- Fallback PNG para navegadores sin soporte WebP -->
+            <img
+              src="/images/spec-example.png"
+              alt="Ejemplo de un documento Spec en Kiro mostrando las tres secciones: Requisitos con criterios de aceptación, Diseño con arquitectura de componentes, y Tareas con lista de pasos de implementación marcados como completados o pendientes"
+              width="600"
+              height="480"
+              loading="lazy"
+              decoding="async"
+              class="spec-screenshot"
+            />
+          </picture>
+          <figcaption class="spec-caption">
+            Un Spec real en Kiro: Requisitos → Diseño → Tareas, todo en un solo documento.
+          </figcaption>
+        </figure>
+      </div><!-- /visual-column -->
+
+    </div><!-- /main-block -->
+
+  </div><!-- /container -->
+</section>
+
+<style>
+  /* ============================================================
+     FeatureSpecs — Layout de sección
+     ============================================================ */
+  .feature-specs-section {
+    padding-block: var(--spacing-section);
+    background-color: var(--color-bg);
+  }
+
+  /* ============================================================
+     Encabezado de sección
+     ============================================================ */
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-light);
+    background: rgb(99 102 241 / 0.12);
+    border: 1px solid rgb(99 102 241 / 0.25);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--color-text-heading);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .title-muted {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    font-size: 0.75em;
+  }
+
+  .section-subtitle {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     Bloque principal: texto + visual
+     ============================================================ */
+  .main-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .main-block {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+
+  /* ============================================================
+     Columna de texto
+     ============================================================ */
+  .text-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .description-lead {
+    font-size: 1.0625rem;
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .description-lead strong {
+    color: var(--color-text-heading);
+  }
+
+  /* ============================================================
+     Fases del Spec
+     ============================================================ */
+  .phases-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 1.25rem;
+  }
+
+  .phases-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .phase-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.125rem;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+  }
+
+  .phase-item:hover {
+    border-color: var(--color-border-light);
+  }
+
+  .phase-number {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 800;
+    border-radius: 50%;
+    margin-top: 0.125rem;
+  }
+
+  .phase-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .phase-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 0.375rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+  }
+
+  .phase-name-es {
+    color: var(--color-text-heading);
+  }
+
+  .phase-name-en {
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .phase-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.625rem;
+  }
+
+  .phase-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .phase-points li {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    padding-left: 1.125rem;
+    position: relative;
+  }
+
+  .phase-points li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--color-success);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* ============================================================
+     Bloque de contexto del agente
+     ============================================================ */
+  .agent-context-block {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1.125rem;
+    background: rgb(99 102 241 / 0.08);
+    border: 1px solid rgb(99 102 241 / 0.25);
+    border-radius: var(--radius-lg);
+  }
+
+  .agent-context-icon {
+    flex-shrink: 0;
+    color: var(--color-primary-light);
+    margin-top: 0.125rem;
+  }
+
+  .agent-context-text {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+  }
+
+  .agent-context-text strong {
+    color: var(--color-text-heading);
+  }
+
+  /* ============================================================
+     Columna visual
+     ============================================================ */
+  .visual-column {
+    position: relative;
+  }
+
+  .spec-figure {
+    margin: 0;
+  }
+
+  .spec-screenshot {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg), 0 0 40px rgb(99 102 241 / 0.12);
+    background-color: var(--color-bg-secondary);
+    min-height: 200px;
+  }
+
+  .spec-caption {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    font-style: italic;
+  }
+</style>

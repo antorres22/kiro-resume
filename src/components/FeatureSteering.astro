@@ -1,0 +1,479 @@
+---
+/**
+ * FeatureSteering.astro
+ * Sección de funcionalidad — Steering (Instrucciones persistentes).
+ *
+ * Describe los 3 modos de inclusión, muestra un snippet de archivo Steering
+ * y explica cómo codifican convenciones de equipo y estándares.
+ *
+ * Requisitos: 7.1, 7.2, 7.3, 7.4, 7.5
+ */
+
+const steeringExample = `---
+inclusion: always
+---
+
+# Convenciones del equipo
+
+- Usar TypeScript estricto en todos los archivos
+- Nombrar componentes en PascalCase
+- Escribir pruebas para toda función pública`;
+---
+
+<section id="steering" aria-labelledby="steering-heading" class="feature-steering-section">
+  <div class="container">
+
+    <!-- Encabezado de sección -->
+    <div class="section-header">
+      <div class="section-badge" aria-hidden="true">Funcionalidad</div>
+      <h2 id="steering-heading" class="section-title">
+        Steering <span class="title-muted">(Instrucciones persistentes)</span>
+      </h2>
+      <p class="section-subtitle">
+        Enseña al agente las reglas de tu equipo una sola vez. Los archivos Steering se incluyen
+        automáticamente en cada sesión, sin repetir instrucciones.
+      </p>
+    </div>
+
+    <!-- Bloque principal: código + texto -->
+    <div class="main-block">
+
+      <!-- Columna izquierda: ejemplo de archivo Steering (Requisito 7.4) -->
+      <div class="code-column">
+        <div class="code-block-wrapper">
+          <div class="code-block-header" aria-hidden="true">
+            <div class="code-dots">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+            </div>
+            <span class="code-block-filename">conventions.md</span>
+          </div>
+          <pre class="code-block-pre" role="region" aria-label="Ejemplo de archivo Steering en Markdown"><code class="language-markdown">{steeringExample}</code></pre>
+        </div>
+
+        <p class="code-caption">
+          Un archivo Steering en Markdown con frontmatter YAML. El campo
+          <code>inclusion: always</code> indica que se incluye en todas las sesiones del agente.
+        </p>
+      </div><!-- /code-column -->
+
+      <!-- Columna derecha: descripción + modos de inclusión -->
+      <div class="text-column">
+
+        <!-- Requisito 7.2: Qué son los archivos Steering -->
+        <p class="description-lead">
+          Los archivos <strong>Steering</strong> son documentos Markdown que proporcionan
+          instrucciones persistentes al agente. A diferencia de los prompts de una sola sesión,
+          los Steering se aplican automáticamente en cada interacción según su modo de inclusión.
+        </p>
+
+        <!-- Requisito 7.3: Los 3 modos de inclusión -->
+        <div class="modes-block">
+          <h3 class="modes-title">Tres modos de inclusión</h3>
+
+          <ol class="modes-list" aria-label="Modos de inclusión de archivos Steering">
+
+            <!-- Modo 1: Siempre incluido -->
+            <li class="mode-item">
+              <div class="mode-indicator mode-indicator--always" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div class="mode-content">
+                <div class="mode-header">
+                  <h4 class="mode-name">Siempre incluido</h4>
+                  <code class="mode-code">inclusion: always</code>
+                </div>
+                <p class="mode-desc">
+                  El archivo se incluye en <em>todas</em> las sesiones del agente, sin excepción.
+                  Ideal para convenciones globales del equipo, estándares de código y reglas de
+                  arquitectura que aplican a todo el proyecto.
+                </p>
+              </div>
+            </li>
+
+            <!-- Modo 2: Por patrón de archivo -->
+            <li class="mode-item">
+              <div class="mode-indicator mode-indicator--filematch" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                </svg>
+              </div>
+              <div class="mode-content">
+                <div class="mode-header">
+                  <h4 class="mode-name">Por patrón de archivo</h4>
+                  <code class="mode-code">inclusion: fileMatch</code>
+                </div>
+                <p class="mode-desc">
+                  El archivo se incluye solo cuando el agente trabaja con archivos que coinciden
+                  con un patrón glob. Perfecto para instrucciones específicas de un lenguaje,
+                  framework o directorio del proyecto.
+                </p>
+                <p class="mode-example">
+                  <em>Ejemplo: incluir reglas de React solo al editar archivos <code>*.tsx</code></em>
+                </p>
+              </div>
+            </li>
+
+            <!-- Modo 3: Activación manual -->
+            <li class="mode-item">
+              <div class="mode-indicator mode-indicator--manual" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="16"/>
+                  <line x1="8" y1="12" x2="16" y2="12"/>
+                </svg>
+              </div>
+              <div class="mode-content">
+                <div class="mode-header">
+                  <h4 class="mode-name">Activación manual</h4>
+                  <code class="mode-code">inclusion: manual</code>
+                </div>
+                <p class="mode-desc">
+                  El archivo solo se incluye cuando el desarrollador lo activa explícitamente
+                  en la sesión. Útil para instrucciones especializadas que no deben aplicarse
+                  siempre, como guías de migración o procedimientos de emergencia.
+                </p>
+              </div>
+            </li>
+
+          </ol>
+        </div>
+
+        <!-- Requisito 7.5: Convenciones de equipo y estándares -->
+        <div class="use-cases-block">
+          <h3 class="use-cases-title">Qué puedes codificar en Steering</h3>
+          <ul class="use-cases-list" role="list" aria-label="Casos de uso de archivos Steering">
+            <li class="use-case-item">
+              <span class="use-case-icon" aria-hidden="true">📐</span>
+              <span><strong>Convenciones de equipo</strong> — nomenclatura, estructura de carpetas, patrones de diseño</span>
+            </li>
+            <li class="use-case-item">
+              <span class="use-case-icon" aria-hidden="true">✅</span>
+              <span><strong>Estándares de código</strong> — reglas de TypeScript, guías de estilo, requisitos de tests</span>
+            </li>
+            <li class="use-case-item">
+              <span class="use-case-icon" aria-hidden="true">🏗️</span>
+              <span><strong>Conocimiento de dominio</strong> — glosario del negocio, reglas de la API, restricciones de seguridad</span>
+            </li>
+            <li class="use-case-item">
+              <span class="use-case-icon" aria-hidden="true">🔄</span>
+              <span><strong>Flujos de trabajo</strong> — proceso de revisión de código, pasos de despliegue, checklist de PR</span>
+            </li>
+          </ul>
+        </div>
+
+      </div><!-- /text-column -->
+
+    </div><!-- /main-block -->
+
+  </div><!-- /container -->
+</section>
+
+<style>
+  /* ============================================================
+     FeatureSteering — Layout de sección
+     ============================================================ */
+  .feature-steering-section {
+    padding-block: var(--spacing-section);
+    background-color: var(--color-bg);
+  }
+
+  /* ============================================================
+     Encabezado de sección
+     ============================================================ */
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-light);
+    background: rgb(99 102 241 / 0.12);
+    border: 1px solid rgb(99 102 241 / 0.25);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--color-text-heading);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .title-muted {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    font-size: 0.75em;
+  }
+
+  .section-subtitle {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     Bloque principal: código + texto
+     ============================================================ */
+  .main-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .main-block {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* ============================================================
+     Columna de código
+     ============================================================ */
+  .code-column {
+    position: sticky;
+    top: calc(var(--navbar-height) + 1.5rem);
+  }
+
+  .code-block-wrapper {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .code-block-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .code-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+  }
+
+  .code-dot--red    { background-color: #ff5f57; }
+  .code-dot--yellow { background-color: #febc2e; }
+  .code-dot--green  { background-color: #28c840; }
+
+  .code-block-filename {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .code-block-pre {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--color-bg-code);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    tab-size: 2;
+  }
+
+  .code-block-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+
+  .code-caption {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .code-caption code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  /* ============================================================
+     Columna de texto
+     ============================================================ */
+  .text-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .description-lead {
+    font-size: 1.0625rem;
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .description-lead strong {
+    color: var(--color-text-heading);
+  }
+
+  /* ============================================================
+     Modos de inclusión
+     ============================================================ */
+  .modes-title,
+  .use-cases-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 1rem;
+  }
+
+  .modes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .mode-item {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1rem;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+  }
+
+  .mode-item:hover {
+    border-color: var(--color-border-light);
+  }
+
+  .mode-indicator {
+    flex-shrink: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    margin-top: 0.125rem;
+  }
+
+  .mode-indicator--always   { background: rgb(34 197 94 / 0.12);  color: var(--color-success); }
+  .mode-indicator--filematch { background: rgb(99 102 241 / 0.12); color: var(--color-primary-light); }
+  .mode-indicator--manual   { background: rgb(245 158 11 / 0.12); color: var(--color-warning); }
+
+  .mode-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mode-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.375rem;
+  }
+
+  .mode-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+  }
+
+  .mode-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: rgb(255 255 255 / 0.06);
+    color: var(--color-text-muted);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+  }
+
+  .mode-desc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .mode-example {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin-top: 0.375rem;
+    line-height: 1.5;
+  }
+
+  .mode-example code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.1rem 0.3rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  /* ============================================================
+     Casos de uso
+     ============================================================ */
+  .use-cases-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .use-case-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .use-case-icon {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .use-case-item strong {
+    color: var(--color-text);
+  }
+</style>

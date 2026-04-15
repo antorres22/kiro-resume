@@ -1,0 +1,49 @@
+---
+/**
+ * index.astro
+ * Página principal — compone todos los componentes de la landing page de Kiro.
+ *
+ * Requisitos: 1.1, 2.1, 12.4
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NavBar from '../components/NavBar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import WhatIsKiro from '../components/WhatIsKiro.astro';
+import HowToUse from '../components/HowToUse.astro';
+import FeatureSpecs from '../components/FeatureSpecs.astro';
+import FeatureHooks from '../components/FeatureHooks.astro';
+import FeatureSteering from '../components/FeatureSteering.astro';
+import FeatureMCP from '../components/FeatureMCP.astro';
+import FeatureAgent from '../components/FeatureAgent.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import GetStarted from '../components/GetStarted.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <!-- NavBar en el slot "header" -->
+  <NavBar slot="header" />
+
+  <!-- Secciones principales en el slot por defecto -->
+  <HeroSection />
+
+  <WhatIsKiro />
+
+  <HowToUse />
+
+  <!-- Wrapper con id="funcionalidades" para el enlace de navegación (Requisito 2.2) -->
+  <div id="funcionalidades">
+    <FeatureSpecs />
+    <FeatureHooks />
+    <FeatureSteering />
+    <FeatureMCP />
+    <FeatureAgent />
+  </div>
+
+  <ComparisonTable />
+
+  <GetStarted />
+
+  <!-- Footer en el slot "footer" -->
+  <Footer slot="footer" />
+</BaseLayout>

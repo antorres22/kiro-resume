@@ -1,0 +1,578 @@
+---
+/**
+ * FeatureMCP.astro
+ * Sección de funcionalidad — MCP (Model Context Protocol).
+ *
+ * Explica MCP como estándar abierto para conectar el agente con herramientas externas,
+ * lista integraciones de ejemplo, muestra un fragmento de configuración y enlaza
+ * al registro oficial de MCP.
+ *
+ * Requisitos: 8.1, 8.2, 8.3, 8.4, 8.5, 12.3
+ */
+
+const mcpConfigExample = `{
+  "mcpServers": {
+    "aws-docs": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}`;
+---
+
+<section id="mcp" aria-labelledby="mcp-heading" class="feature-mcp-section">
+  <div class="container">
+
+    <!-- Encabezado de sección -->
+    <div class="section-header">
+      <div class="section-badge" aria-hidden="true">Funcionalidad</div>
+      <h2 id="mcp-heading" class="section-title">
+        MCP <span class="title-muted">(Model Context Protocol)</span>
+      </h2>
+      <p class="section-subtitle">
+        Conecta el agente con cualquier herramienta o servicio externo mediante un estándar abierto.
+        Sin integraciones propietarias, sin límites artificiales.
+      </p>
+    </div>
+
+    <!-- Bloque principal: texto + código -->
+    <div class="main-block">
+
+      <!-- Columna izquierda: descripción + integraciones -->
+      <div class="text-column">
+
+        <!-- Requisito 8.2: Qué es MCP -->
+        <p class="description-lead">
+          <strong>MCP</strong> (Model Context Protocol) es un estándar abierto que permite al
+          agente conectarse con herramientas y servicios externos de forma segura y estructurada.
+          En lugar de integraciones ad-hoc, MCP define un protocolo común que cualquier servicio
+          puede implementar para exponer sus capacidades al agente.
+        </p>
+
+        <!-- Requisito 8.3: Integraciones de ejemplo -->
+        <div class="integrations-block">
+          <h3 class="integrations-title">Integraciones disponibles</h3>
+          <p class="integrations-intro">
+            Conecta el agente con los servicios que ya usas en tu proyecto:
+          </p>
+
+          <ul class="integrations-list" role="list" aria-label="Ejemplos de integraciones MCP">
+
+            <!-- Bases de datos -->
+            <li class="integration-item">
+              <div class="integration-icon integration-icon--db" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                </svg>
+              </div>
+              <div class="integration-content">
+                <h4 class="integration-name">Bases de datos</h4>
+                <p class="integration-desc">
+                  Consulta y modifica bases de datos SQL y NoSQL directamente desde el agente.
+                  Compatible con PostgreSQL, MySQL, MongoDB, DynamoDB y más.
+                </p>
+                <div class="integration-tags" aria-label="Ejemplos de bases de datos">
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">MongoDB</span>
+                  <span class="tag">DynamoDB</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- APIs externas -->
+            <li class="integration-item">
+              <div class="integration-icon integration-icon--api" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 20V10"/>
+                  <path d="M12 20V4"/>
+                  <path d="M6 20v-6"/>
+                </svg>
+              </div>
+              <div class="integration-content">
+                <h4 class="integration-name">APIs externas</h4>
+                <p class="integration-desc">
+                  Integra APIs REST y GraphQL de terceros para que el agente pueda consultar
+                  datos en tiempo real, enviar notificaciones o interactuar con servicios externos.
+                </p>
+                <div class="integration-tags" aria-label="Ejemplos de APIs">
+                  <span class="tag">REST</span>
+                  <span class="tag">GraphQL</span>
+                  <span class="tag">GitHub</span>
+                  <span class="tag">Jira</span>
+                </div>
+              </div>
+            </li>
+
+            <!-- Servicios cloud -->
+            <li class="integration-item">
+              <div class="integration-icon integration-icon--cloud" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                </svg>
+              </div>
+              <div class="integration-content">
+                <h4 class="integration-name">Servicios cloud</h4>
+                <p class="integration-desc">
+                  Accede a la documentación, recursos y servicios de los principales proveedores
+                  cloud. El agente puede consultar AWS, Azure o GCP sin salir del IDE.
+                </p>
+                <div class="integration-tags" aria-label="Ejemplos de servicios cloud">
+                  <span class="tag">AWS</span>
+                  <span class="tag">Azure</span>
+                  <span class="tag">GCP</span>
+                  <span class="tag">Vercel</span>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <!-- Enlace al registro MCP (Requisito 8.5) -->
+        <div class="registry-link-block">
+          <p class="registry-text">
+            Explora el catálogo completo de servidores MCP disponibles en el registro oficial:
+          </p>
+          <a
+            href="https://modelcontextprotocol.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="registry-link"
+            aria-label="Visitar el registro oficial de MCP en modelcontextprotocol.io (abre en nueva pestaña)"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+            Explorar el registro MCP
+            <span class="sr-only">(abre en nueva pestaña)</span>
+          </a>
+        </div>
+
+      </div><!-- /text-column -->
+
+      <!-- Columna derecha: ejemplo de configuración (Requisito 8.4) -->
+      <div class="code-column">
+        <div class="code-block-wrapper">
+          <div class="code-block-header" aria-hidden="true">
+            <div class="code-dots">
+              <span class="code-dot code-dot--red"></span>
+              <span class="code-dot code-dot--yellow"></span>
+              <span class="code-dot code-dot--green"></span>
+            </div>
+            <span class="code-block-filename">mcp-config.json</span>
+          </div>
+          <pre class="code-block-pre" role="region" aria-label="Ejemplo de configuración de un servidor MCP en JSON"><code class="language-json">{mcpConfigExample}</code></pre>
+        </div>
+
+        <p class="code-caption">
+          Configuración de un servidor MCP para acceder a la documentación de AWS.
+          El campo <code>command</code> indica el ejecutable y <code>args</code> los argumentos
+          del servidor MCP a lanzar.
+        </p>
+
+        <!-- Cómo configurar (Requisito 8.4) -->
+        <div class="config-steps">
+          <h3 class="config-steps-title">Cómo configurar un servidor MCP</h3>
+          <ol class="config-steps-list" aria-label="Pasos para configurar un servidor MCP en Kiro">
+            <li class="config-step">
+              <span class="config-step-number" aria-hidden="true">1</span>
+              <span>Abre la configuración de Kiro y navega a la sección <strong>MCP Servers</strong>.</span>
+            </li>
+            <li class="config-step">
+              <span class="config-step-number" aria-hidden="true">2</span>
+              <span>Añade la entrada del servidor en el archivo <code>mcp-config.json</code> con el comando y argumentos necesarios.</span>
+            </li>
+            <li class="config-step">
+              <span class="config-step-number" aria-hidden="true">3</span>
+              <span>Reinicia el agente. Las herramientas del servidor MCP estarán disponibles automáticamente en la sesión.</span>
+            </li>
+          </ol>
+        </div>
+
+      </div><!-- /code-column -->
+
+    </div><!-- /main-block -->
+
+  </div><!-- /container -->
+</section>
+
+<style>
+  /* ============================================================
+     FeatureMCP — Layout de sección
+     ============================================================ */
+  .feature-mcp-section {
+    padding-block: var(--spacing-section);
+    background-color: var(--color-bg-secondary);
+  }
+
+  /* ============================================================
+     Encabezado de sección
+     ============================================================ */
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin-inline: auto;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    background: rgb(6 182 212 / 0.1);
+    border: 1px solid rgb(6 182 212 / 0.25);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--color-text-heading);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .title-muted {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    font-size: 0.75em;
+  }
+
+  .section-subtitle {
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* ============================================================
+     Bloque principal: texto + código
+     ============================================================ */
+  .main-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .main-block {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* ============================================================
+     Columna de texto
+     ============================================================ */
+  .text-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .description-lead {
+    font-size: 1.0625rem;
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .description-lead strong {
+    color: var(--color-text-heading);
+  }
+
+  /* ============================================================
+     Integraciones
+     ============================================================ */
+  .integrations-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 0.625rem;
+  }
+
+  .integrations-intro {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .integrations-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .integration-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+  }
+
+  .integration-item:hover {
+    border-color: var(--color-border-light);
+  }
+
+  .integration-icon {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    margin-top: 0.125rem;
+  }
+
+  .integration-icon--db    { background: rgb(99 102 241 / 0.12); color: var(--color-primary-light); }
+  .integration-icon--api   { background: rgb(6 182 212 / 0.12);  color: var(--color-accent); }
+  .integration-icon--cloud { background: rgb(34 197 94 / 0.12);  color: var(--color-success); }
+
+  .integration-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .integration-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 0.25rem;
+  }
+
+  .integration-desc {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .integration-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid var(--color-border);
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+  }
+
+  /* ============================================================
+     Enlace al registro MCP
+     ============================================================ */
+  .registry-link-block {
+    padding: 1.25rem;
+    background: rgb(6 182 212 / 0.06);
+    border: 1px solid rgb(6 182 212 / 0.2);
+    border-radius: var(--radius-lg);
+  }
+
+  .registry-text {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.875rem;
+  }
+
+  .registry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast), gap var(--transition-fast);
+  }
+
+  .registry-link:hover {
+    color: var(--color-accent-dark);
+    gap: 0.625rem;
+  }
+
+  .registry-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ============================================================
+     Columna de código
+     ============================================================ */
+  .code-column {
+    position: sticky;
+    top: calc(var(--navbar-height) + 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .code-block-wrapper {
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .code-block-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 0.375rem;
+  }
+
+  .code-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+  }
+
+  .code-dot--red    { background-color: #ff5f57; }
+  .code-dot--yellow { background-color: #febc2e; }
+  .code-dot--green  { background-color: #28c840; }
+
+  .code-block-filename {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .code-block-pre {
+    margin: 0;
+    padding: 1.5rem;
+    background-color: var(--color-bg-code);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--color-text);
+    tab-size: 2;
+  }
+
+  .code-block-pre code {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+  }
+
+  .code-caption {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .code-caption code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+
+  /* ============================================================
+     Pasos de configuración
+     ============================================================ */
+  .config-steps {
+    padding: 1.25rem;
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .config-steps-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text-heading);
+    margin-bottom: 0.875rem;
+  }
+
+  .config-steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .config-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .config-step-number {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(6 182 212 / 0.12);
+    color: var(--color-accent);
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 0.1rem;
+  }
+
+  .config-step strong {
+    color: var(--color-text);
+  }
+
+  .config-step code {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+  }
+</style>
